@@ -47,11 +47,11 @@
       "id": "ai-transfer",
       "title": "A new problem, on your own",
       "label": "Transfer",
-      "ai_allowed": true,
-      "support_mode": "hints",
-      "description": "Apply recursion and memoization to Grid Unique Paths with the same question-specific hints.",
+      "ai_allowed": false,
+      "support_mode": "none",
+      "description": "Apply recursion and memoization to Grid Unique Paths on your own.",
       "question": "Explain base conditions, reduction, and pending calls using multiple choice. Construct a naive unique_paths(2,2) tree before coding. Run correctness tests, then memoize a copy of your own code. Empty grids have zero paths and a single-cell grid has one path.",
-      "theory": "Paths(r,c)=Paths(r-1,c)+Paths(r,c-1). Empty dimensions return zero; a 1x1 grid returns one. A direct one-axis base case is also valid. With that shortcut the 2x2 tree has no duplicate states; larger test inputs demonstrate overlapping subproblems. Memoization uses O(rows*cols) time/cache and O(rows+cols) stack space under unit-cost arithmetic. Give hints only, never complete answers."
+      "theory": "Paths(r,c)=Paths(r-1,c)+Paths(r,c-1). Empty dimensions return zero; a 1x1 grid returns one. A direct one-axis base case is also valid. With that shortcut the 2x2 tree has no duplicate states; larger test inputs demonstrate overlapping subproblems. Memoization uses O(rows*cols) time/cache and O(rows+cols) stack space under unit-cost arithmetic."
     },
     {
       "id": "reflection",

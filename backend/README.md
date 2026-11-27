@@ -50,7 +50,8 @@ page, and the full prior hint conversation. Instructions prioritize the current
 attempt while adapting to earlier difficulties and require direct, actionable
 guidance instead of questions. Replies have at most two sentences, and output
 is shortened to enforce that limit. Learner text is treated as untrusted input.
-Pre-test and final reflection have no hints; transfer supports hints and code tests.
+The pre-test, transfer task, and final reflection have no hints. The transfer
+task still supports code tests.
 
 `participants.pretest_completed_at` and `transfer_completed_at` own the wall clock.
 Every submission stores elapsed milliseconds since the first timestamp. Passing

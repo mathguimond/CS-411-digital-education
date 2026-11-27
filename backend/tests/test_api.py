@@ -225,15 +225,35 @@ class HintTests(StudyCase):
         self.assertEqual(self.client.get('/api/study/session', headers=self.headers).json['hintUsage'], {})
 
     @patch('app.services.hints.generate_reply', return_value='Inspect the smaller state.')
-    def test_five_code_hints_and_transfer_help(self, model):
-        self.advance_to('grid-build')
-        self.save()
+    def test_five_practice_code_hints(self, model):
+        self.advance_to('stairs-build')
         for expected in [4, 3, 2, 1, 0]:
-            response = self.hint('grid-code', 'grid-build')
+            response = self.hint('stairs-code', 'stairs-build')
             self.assertEqual(response.status_code, 200, response.json)
             self.assertEqual(response.json['remaining'], expected)
-        self.assertEqual(self.hint('grid-code', 'grid-build').status_code, 409)
+        self.assertEqual(self.hint('stairs-code', 'stairs-build').status_code, 409)
         self.assertEqual(model.call_count, 5)
+
+    @patch('app.services.hints.generate_reply')
+    def test_all_transfer_activities_reject_hints_for_both_conditions(self, model):
+        self.advance_to('grid-components')
+        for activity_id, questions in [
+            ('grid-components', ['grid-base', 'grid-reduction', 'grid-stack']),
+            ('grid-build', ['grid-tree', 'grid-code']),
+            ('grid-optimize', ['grid-tree', 'grid-memo-code']),
+        ]:
+            for condition in ('ai', 'control'):
+                with self.app.app_context(), transaction(write=True) as db:
+                    db.get(Participant, self.remote['participant']['id']).condition = condition
+                self.state['condition'] = condition
+                for question_id in questions:
+                    with self.subTest(activity=activity_id, question=question_id, condition=condition):
+                        response = self.hint(question_id, activity_id)
+                        self.assertEqual(response.status_code, 403)
+                        self.assertEqual(response.json['error_code'], 'ai_disabled')
+            self.assertEqual(self.submit(activity_id).status_code, 200)
+        self.assertEqual(self.remote['hintUsage'], {})
+        model.assert_not_called()
 
     @patch('app.services.hints.generate_reply')
     def test_control_choices_and_trees_offer_the_full_new_budgets(self, model):

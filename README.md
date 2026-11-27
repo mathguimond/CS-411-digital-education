@@ -51,7 +51,7 @@ simultaneous requests. Both hint types use at most two sentences and have no
 worked solutions. AI receives the selected question, its current answer, work on
 the page, and prior hint conversations. Its instructions prioritize the current
 attempt, adapt to earlier difficulties, and give direct guidance rather than
-questions. Pre-test and final reflection have no hints; transfer does.
+questions. The pre-test, transfer task, and final reflection have no hints.
 
 ## Code ownership
 

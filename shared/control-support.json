@@ -51,21 +51,6 @@
       "Look for the part that replaces repeated calculation with a saved result. Check whether that removes the need for base cases or changes the answer.",
       "Trace the same repeated input through both versions. Focus on how each version obtains its result after that state has already been computed."
     ],
-    "grid-base": [
-      "Distinguish a grid with no cells from a grid whose start and finish are the same cell. Think about valid sequences of moves in each situation.",
-      "A base case should give a path count without asking for another subproblem. Compare the choices against the input conventions in the task.",
-      "Sketch the smallest grids described by the choices and follow the permitted moves. Distinguish cases with no valid path from cases that need no further branching."
-    ],
-    "grid-reduction": [
-      "A permitted first move changes one grid dimension at a time. Identify the remaining problem after each kind of move.",
-      "The two groups of paths can be distinguished by their first move. Choose smaller states that represent those groups without keeping the original input unchanged.",
-      "Label the remaining rows and columns after a down move and after a right move. Compare those dimensions with each proposed pair of recursive inputs."
-    ],
-    "grid-stack": [
-      "Imagine pausing the parent while just one smaller grid call runs. What remains unfinished in the parent?",
-      "Track the active path rather than every grid cell. A waiting call needs enough state to combine the smaller results when they return.",
-      "Pause while a child call is computing its path count. Identify what the parent still needs to do after that child finishes."
-    ],
     "stairs-tree": [
       "Begin with the given root input and follow one permitted first move. Record remaining stairs in each child rather than stairs already climbed.",
       "Every non-base call must represent both allowed first moves. Check that each child input is smaller than its parent.",
@@ -86,27 +71,6 @@
       "Follow a newly computed result through the function. It needs to be stored before the call returns.",
       "Compare results and call counts on a larger test input. Check whether repeated states return from the cache instead of recomputing their branches.",
       "Check where the cache is created and which function recursive calls enter. A fresh cache for each child cannot reuse results saved by its siblings."
-    ],
-    "grid-tree": [
-      "Start with the root dimensions shown in the task. For each permitted first move, identify the smaller remaining grid.",
-      "Each non-base call needs a branch for each permitted direction. Check which dimension changes along each edge.",
-      "Stop branching when one of your chosen base conditions applies. Enter those return values before combining results upward.",
-      "Add the child returns at each parent and inspect the path back to the root. The small tree checks your recurrence even when your base cases avoid repeated states here.",
-      "Match each edge to one permitted move and compare its child dimensions with the parent. Recheck any leaf whose stopping condition is not yet satisfied."
-    ],
-    "grid-code": [
-      "Translate your selected base conditions into return paths before adding recursion. Test the empty-grid and smallest non-empty inputs first.",
-      "Consider the remaining grid after each permitted first move. Check that each recursive call reduces the corresponding dimension.",
-      "Every branch must return a path count that its parent can combine. Compare a failing small input with the tree you constructed.",
-      "Use the labels in the test results to distinguish a wrong output from excessive repeated work. First make the recursive path count correct on small grids.",
-      "Trace the smallest failing grid through your return statements. Check for a branch that returns no value or counts a path outside the grid."
-    ],
-    "grid-memo-code": [
-      "Identify all input values needed to distinguish one grid state from another. A cache key must distinguish states that can have different answers.",
-      "Check for a saved state before making smaller recursive calls. All calls in the same request must share that cache.",
-      "Follow a newly computed count to its return statement. Make sure the count is stored before that return.",
-      "A small grid may hide repeated work, so inspect the larger test cases. Look for repeated states expanding again instead of returning their saved counts.",
-      "Trace two visits to the same pair of dimensions. Verify that the second visit uses the same cache and returns before expanding more child calls."
     ]
   }
 }
